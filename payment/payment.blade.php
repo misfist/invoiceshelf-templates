@@ -33,7 +33,10 @@
 </head>
 
 <body>
-    @include('pdf_templates::partials.pealutz-footer')
+    @include('pdf_templates::partials.pealutz-footer', [
+        'companyId' => $payment->company_id,
+        'noteType'  => 'Payment',
+    ])
 
     {{-- Masthead: logo and title, paid stamp, sender --}}
     @include('pdf_templates::partials.pealutz-masthead', [

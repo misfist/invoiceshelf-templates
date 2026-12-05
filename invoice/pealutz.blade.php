@@ -36,7 +36,10 @@
 </head>
 
 <body>
-    @include('pdf_templates::partials.pealutz-footer')
+    @include('pdf_templates::partials.pealutz-footer', [
+        'companyId' => $invoice->company_id,
+        'noteType'  => 'Invoice',
+    ])
     @include('app.pdf.partials.credit-note-banner')
 
     {{-- Masthead: logo and title, paid stamp, sender --}}
