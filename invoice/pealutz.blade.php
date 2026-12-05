@@ -32,208 +32,18 @@
     <title>@lang($isCreditNote ? 'pdf_credit_note_label' : 'pdf_invoice_label') - {{ $invoice->invoice_number }}</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
-@include("app.pdf.partials.fonts")
-
-    <style type="text/css">
-        body {
-            margin: 0;
-            padding: 36px 40px;
-            font-size: 12px;
-            line-height: 16px;
-            color: #111111;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        td,
-        th {
-            vertical-align: top;
-            padding: 0;
-        }
-
-        h3 {
-            margin: 0 0 4px 0;
-            font-size: 14px;
-        }
-
-        /* -- Masthead -- */
-
-        .logo {
-            height: 56px;
-            margin-bottom: 8px;
-        }
-
-        .title {
-            font-size: 34px;
-            line-height: 40px;
-            color: #CC0000;
-            text-transform: uppercase;
-        }
-
-        .stamp {
-            display: inline-block;
-            margin-top: 14px;
-            padding: 5px 12px;
-            border: 3px solid #17702C;
-            border-radius: 4px;
-            color: #17702C;
-            font-size: 18px;
-            font-weight: bold;
-            text-transform: uppercase;
-            transform: rotate(-14deg);
-        }
-
-        /* -- Label and value pairs -- */
-
-        .label {
-            color: #666666;
-            text-align: right;
-            padding: 3px 12px 3px 0;
-            white-space: nowrap;
-        }
-
-        .value {
-            border-left: 1px solid #999999;
-            padding: 3px 0 3px 10px;
-        }
-
-        .strong {
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        /* -- Line items -- */
-
-        .items {
-            margin-top: 36px;
-        }
-
-        .items th {
-            color: #CC0000;
-            font-size: 10px;
-            text-align: left;
-            padding: 0 6px 5px 6px;
-            border-bottom: 1px solid #999999;
-        }
-
-        .items td {
-            padding: 8px 6px;
-            border-bottom: 1px solid #BBBBBB;
-        }
-
-        .items tr {
-            page-break-inside: avoid;
-        }
-
-        .items tr.alternate td {
-            background-color: #F2F2F2;
-        }
-
-        .items .divider {
-            border-right: 1px solid #999999;
-        }
-
-        .items .number {
-            text-align: right;
-            white-space: nowrap;
-            width: 70px;
-        }
-
-        .items .amount {
-            font-weight: bold;
-        }
-
-        .item-description {
-            color: #666666;
-            font-size: 10px;
-            line-height: 14px;
-        }
-
-        /* -- Totals -- */
-
-        .summary {
-            margin-top: 20px;
-            page-break-inside: avoid;
-        }
-
-        .total-label {
-            color: #666666;
-            text-align: right;
-            padding: 3px 28px 3px 0;
-        }
-
-        .total-value {
-            font-weight: bold;
-            text-align: right;
-            padding: 3px 6px 3px 0;
-            width: 100px;
-        }
-
-        .due-label {
-            color: #CC0000;
-            font-weight: bold;
-            font-size: 15px;
-            padding-top: 16px;
-        }
-
-        .due-value {
-            color: #111111;
-            font-size: 17px;
-            padding-top: 16px;
-        }
-
-        .total-hours {
-            font-size: 14px;
-            vertical-align: bottom;
-        }
-
-        /* -- Notes -- */
-
-        .notes {
-            margin-top: 40px;
-            border-top: 1px solid #999999;
-            padding-top: 10px;
-            page-break-inside: avoid;
-        }
-
-        .notes-label {
-            font-weight: bold;
-            font-size: 11px;
-            margin-bottom: 6px;
-        }
-    </style>
+    @include('pdf_templates::partials.pealutz-styles')
 </head>
 
 <body>
+    @include('pdf_templates::partials.pealutz-footer')
     @include('app.pdf.partials.credit-note-banner')
 
     {{-- Masthead: logo and title, paid stamp, sender --}}
-    <table>
-        <tr>
-            <td style="width: 36%;">
-                @if ($logo)
-                    <img class="logo" src="{{ \App\Platform\Pdf\Rendering\ImageUtils::toBase64Src($logo) }}" alt="Logo">
-                @endif
-                <div class="title">@lang($isCreditNote ? 'pdf_credit_note_label' : 'pdf_invoice_label')</div>
-            </td>
-            <td style="width: 22%; text-align: center;">
-                @if ($isPaid)
-                    <div class="stamp">Paid</div>
-                @endif
-            </td>
-            <td style="width: 42%;">
-                <table>
-                    <tr>
-                        <td class="label" style="width: 50px;">From</td>
-                        <td class="value">{!! $company_address !!}</td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-    </table>
+    @include('pdf_templates::partials.pealutz-masthead', [
+        'mastheadTitle' => __($isCreditNote ? 'pdf_credit_note_label' : 'pdf_invoice_label'),
+        'showPaidStamp' => $isPaid,
+    ])
 
     {{-- Customer and invoice details --}}
     <table style="margin-top: 36px;">
@@ -358,15 +168,6 @@
             </td>
         </tr>
     </table>
-
-    <div class="notes">
-        @if ($notes)
-            <div class="notes-label">@lang('pdf_notes')</div>
-            {!! $notes !!}
-        @endif
-
-        @include('app.pdf.partials.payment-link')
-    </div>
 </body>
 
 </html>
