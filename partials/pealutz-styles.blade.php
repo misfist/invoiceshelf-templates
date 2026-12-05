@@ -119,6 +119,39 @@
             line-height: 14px;
         }
 
+        /* -- Time entries inside a line item -- */
+
+        .items table.entries {
+            margin-top: 4px;
+        }
+
+        .items table.entries tr td {
+            padding: 1px 0;
+            border: 0;
+            background-color: transparent;
+            color: #666666;
+            font-size: 10px;
+            line-height: 14px;
+        }
+
+        .items table.entries tr td.entry-date {
+            width: 48px;
+            white-space: nowrap;
+        }
+
+        .items table.entries tr td.entry-hours {
+            width: 30px;
+            padding-right: 12px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .items table.entries tr td.entry-heading {
+            color: #111111;
+            font-weight: bold;
+            padding-bottom: 4px;
+        }
+
         /* -- Totals -- */
 
         .summary {

@@ -110,9 +110,9 @@
             @foreach ($invoice->items as $item)
                 <tr class="{{ $loop->even ? 'alternate' : '' }}">
                     <td class="divider">
-                        {!! nl2br(e($item->name)) !!}
+                        {!! nl2br(e(preg_replace('/^#\d+\s+/', '', $item->name))) !!}
                         @if ($item->description)
-                            <div class="item-description">{!! nl2br(e($item->description)) !!}</div>
+                            @include('pdf_templates::partials.pealutz-line-description', ['description' => $item->description])
                         @endif
                     </td>
                     @if ($showQuantity)
